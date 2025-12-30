@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Play song on image click</title>
+  <style>
+    /* Optional: make the image look clickable */
+    .click-image {
+      width: 100%;
+      max-width: 420px;
+      cursor: pointer;
+      display: block;
+      margin: 40px auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .status {
+      text-align: center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #333;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- The image users click -->
+  <img
+    src="133847687251694310.jpg"
+    alt="Click to play"
+    id="cover"
+    class="click-image"
+  />
+
+  <!-- The audio element (hidden controls) -->
+  <audio
+    id="player"
+    src="deep-abstract-ambient_snowcap-401656.mp3"
+    preload="auto"
+    playsinline
+  ></audio>
+
+  <div class="status" id="status">Tap the image to play</div>
+
+  <script>
+    const cover = document.getElementById('cover');
+    const player = document.getElementById('player');
+    const status = document.getElementById('status');
+
+    // Optional: start from beginning on first click
+    let firstClick = true;
+
+    cover.addEventListener('click', async () => {
+      try {
+        if (player.paused) {
+          if (firstClick) {
+            player.currentTime = 0; // start from the beginning
+            firstClick = false;
+          }
+          await player.play();
+          status.textContent = 'Playing... (click image to pause)';
+        } else {
+          player.pause();
+          status.textContent = 'Paused (click image to play)';
+        }
+      } catch (err) {
+        // If the browser blocks playback, show a simple message
+        status.textContent = 'Playback blocked. Try clicking again.';
+        console.error(err);
+      }
+    });
+
+    // Update status when song ends
+    player.addEventListener('ended', () => {
+      status.textContent = 'Ended (click image to play again)';
+      firstClick = true; // allow restart from beginning
+    });
+  </script>
+
+</body>
+</html>
+
